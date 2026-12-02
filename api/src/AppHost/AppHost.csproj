@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-    <Sdk Name="Aspire.AppHost.Sdk"/>
-
+    <!-- Plain SDK + explicit packages: Aspire 17 made Aspire.AppHost.Sdk obsolete (ASPIRE012).
+         Web.Api is added by path in AppHost.cs (AddDotnetProject), so no ProjectReference. -->
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <IsAspireHost>true</IsAspireHost>
@@ -10,12 +10,9 @@
 
     <ItemGroup>
         <PackageReference Include="Aspire.Hosting.AppHost"/>
+        <PackageReference Include="Aspire.Hosting.Dotnet"/>
         <PackageReference Include="Aspire.Hosting.PostgreSQL"/>
         <PackageReference Include="Aspire.Hosting.Seq"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\Web.Api\Web.Api.csproj"/>
     </ItemGroup>
 
 </Project>

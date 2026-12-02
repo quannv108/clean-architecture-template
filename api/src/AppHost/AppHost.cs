@@ -26,7 +26,8 @@ var seq = builder.AddSeq("seq")
     .ExcludeFromManifest()
     .WithLifetime(ContainerLifetime.Persistent);
 
-builder.AddProject<Projects.Web_Api>("web-api")
+// Path is relative to the AppHost directory (Aspire 17 dropped the generic AddProject<T>).
+builder.AddDotnetProject("web-api", "../Web.Api/Web.Api.csproj")
     .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
     .WithReference(db)
     .WithReference(seq)
