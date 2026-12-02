@@ -33,8 +33,7 @@ api\scripts\ci-local.bat         # Windows
 
 **SDK pin caveat:** `api/global.json` pins the SDK version, but `dotnet` only reads a `global.json` from the
 current directory upward — so it applies only when the command's cwd is inside `api/` (as `dotnet build
-api/CleanArchitecture.slnx` from the repo root is). Aspire's own `msbuild-sdks` pin in the same file resolves
-from the solution/project directory regardless of cwd, so it always applies.
+api/CleanArchitecture.slnx` from the repo root is).
 
 ## The development loop
 

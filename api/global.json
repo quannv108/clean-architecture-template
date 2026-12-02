@@ -2,9 +2,5 @@
   "sdk": {
     "version": "11.0.0",
     "rollForward": "latestMinor"
-  },
-  "msbuild-sdks": {
-    "Aspire.AppHost.Sdk": "17.0.0",
-    "Aspire.Hosting.AppHost": "17.0.0"
   }
 }
