@@ -9,6 +9,7 @@ A monorepo. Each app owns its folder and picks its own tech stack.
 | Path | Holds | Status |
 |---|---|---|
 | [`api/`](api/) | .NET 11 backend (this template) | Ready |
+| [`cms/`](cms/) | Strapi CMS - customer-facing content and AI-agent knowledge (back-office knowledge stays in `.okf/`) | Ready |
 | [`apps/admin-web/`](apps/admin-web/) | Admin back-office web app | Empty - stack to be decided |
 | [`apps/customer-web/`](apps/customer-web/) | Customer web app | Empty - stack to be decided |
 | [`apps/customer-mobile/`](apps/customer-mobile/) | Customer mobile app | Empty - stack to be decided |
@@ -29,6 +30,7 @@ A monorepo. Each app owns its folder and picks its own tech stack.
 ## Prerequisites
 
 - **[.NET 11 SDK](https://dotnet.microsoft.com/download)** — the template targets .NET 11.
+- **[Node.js](https://nodejs.org/) 22+** — AppHost runs the Strapi CMS in `cms/` with npm.
 - **Podman** — the default container runtime .NET Aspire uses to run Postgres, pgweb, and Seq. The Podman machine must
   be running. Docker can be used instead by overriding the runtime; see
   [.okf/workflows/engineering/run-the-stack.md](.okf/workflows/engineering/run-the-stack.md) for runtime selection details.

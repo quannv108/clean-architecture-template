@@ -41,3 +41,8 @@ adding a dependency - the capability may already exist.
 # Template
 
 * [Technology Template](_template-technology.md) - Copy this when adding an external framework, library or service.
+
+
+# Concepts
+
+* [Strapi](strapi.md) - Headless CMS in cms/ where customer-facing content and AI-agent knowledge are written, read by the API over REST.

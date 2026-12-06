@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "knowledge_articles",
+  "info": {
+    "singularName": "knowledge-article",
+    "pluralName": "knowledge-articles",
+    "displayName": "Knowledge Article",
+    "description": "Customer-facing help content, also served to AI agents. Write the summary as a direct answer an agent can quote."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true,
+      "maxLength": 500
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "keywords": {
+      "type": "text"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::knowledge-category.knowledge-category",
+      "inversedBy": "articles"
+    }
+  }
+}

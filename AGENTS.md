@@ -52,6 +52,7 @@ Architecture is described with the C4 model — pick the level your question is 
 | Code-level detail (types, patterns, deps, rules) | [`.okf/engineering/`](.okf/engineering/index.md) |
 | What a type is and where it lives | The `.cs` file (L4) — [`.okf/architecture/components/`](.okf/architecture/components/index.md) links each layer's files |
 | The business model | [`.okf/domains/`](.okf/domains/index.md) |
+| Customer-facing content and AI-agent knowledge (Strapi, `cms/`) - not `.okf/` | [`.okf/architecture/containers/cms/strapi.md`](.okf/architecture/containers/cms/strapi.md) |
 | Adding a feature | [`.okf/workflows/engineering/add-a-feature.md`](.okf/workflows/engineering/add-a-feature.md) |
 | Naming or placing a new file | [`.okf/engineering/conventions/`](.okf/engineering/conventions/index.md) |
 | Rules you must not break | [`.okf/engineering/constraints.md`](.okf/engineering/constraints.md) |

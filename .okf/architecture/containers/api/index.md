@@ -13,7 +13,7 @@ There is exactly one backend container; what follows from that is in [Web.Api Co
 
 # Development-time only
 
-* [AppHost (development orchestrator)](apphost.md) - The .NET Aspire host that starts the API together with Postgres, pgweb and Seq for local development. Not deployed.
+* [AppHost (development orchestrator)](apphost.md) - The .NET Aspire host that starts the API together with Postgres, pgweb, Seq and the Strapi CMS for local development. Not deployed.
 * [Seq](seq.md) - The structured log server in the local stack, at http://localhost:8081.
 * [pgweb](pgweb.md) - A browser UI over the development database, started with the local stack.
 

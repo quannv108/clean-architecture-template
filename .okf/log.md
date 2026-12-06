@@ -1,5 +1,17 @@
 # Knowledge Base Update Log
 
+## 2026-12-06 (Strapi CMS for customer-facing knowledge)
+
+* **Creation**: [ADR 0017](adr/0017-strapi-for-customer-facing-knowledge.md) splits knowledge by audience:
+  `.okf/` stays back-office; customer-facing content and AI-agent knowledge live in a Strapi CMS in `cms/`.
+  New [Strapi CMS](architecture/containers/cms/strapi.md) container and [Strapi](engineering/technologies/strapi.md)
+  technology concepts.
+* **Rewrite**: [System Context](architecture/context.md), [Solution Layout](architecture/solution-layout.md),
+  [AppHost](architecture/containers/api/apphost.md), [PostgreSQL Database](architecture/containers/api/postgres.md),
+  [Local Development Environment](architecture/delivery/local-development-environment.md),
+  [CI Pipeline](architecture/delivery/ci-pipeline.md) and [Naming and Placement](engineering/conventions/naming.md)
+  now include the CMS.
+
 ## 2026-11-17 (.NET 11)
 
 * **Move**: `engineering/technologies/dotnet-10.md` became [.NET 11](engineering/technologies/dotnet-11.md).
