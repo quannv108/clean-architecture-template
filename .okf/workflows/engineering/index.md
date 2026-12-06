@@ -8,7 +8,7 @@ Procedures an engineer or an agent runs against the repository, with the exact c
 # Running and verifying
 
 * [Build and Test](build-and-test.md) - The command set for building, testing and running the solution.
-* [Run the Stack Locally](run-the-stack.md) - Starting Postgres, pgweb, Seq and the API together with Aspire.
+* [Run the Stack Locally](run-the-stack.md) - Starting Postgres, pgweb, Seq, the Strapi CMS and the API together with Aspire.
 * [Run Integration Tests](run-integration-tests.md) - Running the Testcontainers-backed integration tests, including the two environment variables Podman needs.
 * [Format Code](format-code.md) - Checking and fixing style violations without touching unrelated files.
 * [Generate a Coverage Report](generate-coverage.md) - Producing the HTML coverage report locally.

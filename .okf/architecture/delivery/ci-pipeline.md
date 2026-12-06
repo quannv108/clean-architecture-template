@@ -13,7 +13,7 @@ status: stable
 
 | Workflow | Runs |
 |---|---|
-| `.github/workflows/build-test-coverage.yml` | Build, all tests, coverage report and PR summary |
+| `.github/workflows/build-test-coverage.yml` | Build, all tests, coverage report and PR summary (`build-and-test`); `npm ci` and `npm run build` for the [Strapi CMS](../containers/cms/strapi.md) (`cms-build`) |
 | `.github/workflows/security-scan.yml` | Dependency and code security scanning |
 | `.github/dependabot.yml` | Dependency update pull requests |
 

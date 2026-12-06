@@ -1,7 +1,7 @@
 ---
 type: Workflow
 title: "Run the Stack Locally"
-description: "Starting Postgres, pgweb, Seq and the API together with Aspire."
+description: "Starting Postgres, pgweb, Seq, the Strapi CMS and the API together with Aspire."
 tags: [workflow, local-development, aspire, podman]
 status: stable
 ---
@@ -12,7 +12,7 @@ status: stable
 dotnet run --project api/src/AppHost
 ```
 
-[AppHost](../../architecture/containers/api/apphost.md) starts PostgreSQL, pgweb, Seq and the API, and injects the connection
+[AppHost](../../architecture/containers/api/apphost.md) starts PostgreSQL, pgweb, Seq, the [Strapi CMS](../../architecture/containers/cms/strapi.md) and the API, and injects the connection
 strings.
 
 ## Prerequisites

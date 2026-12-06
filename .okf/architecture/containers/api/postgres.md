@@ -22,6 +22,9 @@ a managed instance.
 | Hangfire job state | [Hangfire](../../../engineering/technologies/hangfire.md) |
 | Advisory locks (no storage) | [PostgresDistributedLockProvider](../../../../api/src/Infrastructure/Locking/PostgresDistributedLockProvider.cs) |
 
+The same server also hosts a separate `cms` database owned by the [Strapi CMS](../cms/strapi.md). The API
+never connects to it; it reads content through Strapi's REST API.
+
 Note that the outbox, the audit trail and the job store all share the transactional database with the
 business data. For the outbox that is the whole point — the event and the business change commit together.
 It also means those tables are on the write path of every command, which is why both have retention jobs.

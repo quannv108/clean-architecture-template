@@ -56,6 +56,7 @@ each team picks its own stack and documents it in the linked concept.
 | `apps/customer-web/` | Customer web app | [Customer Web](containers/customer-web/customer-web.md) |
 | `apps/customer-mobile/` | Customer mobile app | [Customer Mobile](containers/customer-mobile/customer-mobile.md) |
 | `infra/` | Infrastructure-as-code | [Infrastructure](delivery/infrastructure.md) |
+| `cms/` | Strapi CMS (Node.js, not part of the .NET solution) | [Strapi CMS](containers/cms/strapi.md) |
 
 ## Other directories
 

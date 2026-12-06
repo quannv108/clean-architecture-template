@@ -24,4 +24,5 @@ the time. Correct any you have first-hand knowledge of, and add
 * [ADR 0014: NSubstitute, Shouldly and Testcontainers as the test stack](0014-nsubstitute-shouldly-testcontainers.md) - Standardise on one mocking library, one assertion library and real containerised dependencies, enforced by architecture tests.
 * [ADR 0015: Replace docs/ with an OKF knowledge base at .okf/](0015-adopt-okf-knowledge-base.md) - Decompose prose documentation into one concept per file in Open Knowledge Format, and reduce the agent entry point to a pointer.
 * [ADR 0016: Move the backend into api/ to prepare for a monorepo](0016-monorepo-backend-in-api.md) - Move the .NET solution and its root config into api/ so the repository can grow into a monorepo without reshuffling paths again.
+* [ADR 0017: Strapi for customer-facing content, .okf for back-office knowledge](0017-strapi-for-customer-facing-knowledge.md) - Manage customer-facing content and the knowledge AI agents serve to customers in a Strapi CMS read through the API, keeping .okf for engineering and back-office knowledge only.
 * [ADR Template](_template-adr.md) - Copy this when recording an architecture decision.

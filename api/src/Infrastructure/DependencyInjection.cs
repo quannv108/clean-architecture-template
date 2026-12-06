@@ -1,5 +1,7 @@
-﻿using Application.Abstractions.Authentication;
+﻿using System.Net.Http.Headers;
+using Application.Abstractions.Authentication;
 using Application.Abstractions.BackgroundJobs;
+using Application.Abstractions.Cms;
 using Application.Abstractions.Communication.Email;
 using Application.Abstractions.Communication.Sms;
 using Application.Abstractions.Cryptography;
@@ -13,6 +15,8 @@ using Hangfire.PostgreSql;
 using Infrastructure.Authentication;
 using Infrastructure.BackgroundJobs;
 using Infrastructure.BackgroundJobs.Hangfire;
+using Infrastructure.Cms;
+using Infrastructure.Cms.Strapi;
 using Infrastructure.Communication.Email;
 using Infrastructure.Communication.Sms;
 using Infrastructure.Cryptography;
@@ -65,6 +69,7 @@ public static partial class DependencyInjection
                 .AddSmsIntegration(configuration, logger)
                 .AddAuthenticationInternal()
                 .AddStorageIntegration()
+                .AddCmsIntegration(configuration, logger)
             ;
     }
 
@@ -397,7 +402,47 @@ public static partial class DependencyInjection
         return services;
     }
 
+    private static IServiceCollection AddCmsIntegration(this IServiceCollection services,
+        IConfiguration configuration, ILogger logger)
+    {
+        services.AddOptions<CmsOptions>()
+            .BindConfiguration("Cms")
+            .ValidateOnStart();
+        services.AddSingleton<IValidateOptions<CmsOptions>, CmsOptionsValidator>();
+
+        var provider = configuration["Cms:Provider"];
+        LogCmsProvider(logger, provider);
+        if (string.Equals(provider, "Strapi", StringComparison.OrdinalIgnoreCase))
+        {
+            services.AddHttpClient<IContentProvider, StrapiContentProvider>((sp, client) =>
+            {
+                var strapi = sp.GetRequiredService<IOptions<CmsOptions>>().Value.Strapi;
+
+                // Trailing slash so relative paths ("api/...") append to, rather than replace, any base path.
+                var baseUrl = strapi.BaseUrl!.AbsoluteUri;
+#pragma warning disable S1075 // A URL path separator, not a file-system path.
+                client.BaseAddress = new Uri(baseUrl.EndsWith('/') ? baseUrl : baseUrl + '/');
+#pragma warning restore S1075
+
+                if (!string.IsNullOrWhiteSpace(strapi.ApiToken))
+                {
+                    client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", strapi.ApiToken);
+                }
+            });
+        }
+        else
+        {
+            services.AddSingleton<IContentProvider, NullContentProvider>();
+        }
+
+        return services;
+    }
+
     // Static class: the generator cannot pick up a logger field, so ILogger is passed explicitly.
+    [LoggerMessage(Level = LogLevel.Information, Message = "CMS provider: {Provider} (Strapi when 'Strapi', otherwise no customer-facing content)")]
+    private static partial void LogCmsProvider(ILogger logger, string? provider);
+
     [LoggerMessage(Level = LogLevel.Information, Message = "Configuring HybridCache with Redis L2 cache at {RedisConnection}")]
     private static partial void LogCacheRedis(ILogger logger, string? redisConnection);
 

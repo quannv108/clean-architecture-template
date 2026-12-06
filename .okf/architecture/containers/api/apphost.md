@@ -1,7 +1,7 @@
 ---
 type: Container
 title: "AppHost (development orchestrator)"
-description: "The .NET Aspire host that starts the API together with Postgres, pgweb and Seq for local development. Not deployed."
+description: "The .NET Aspire host that starts the API together with Postgres, pgweb, Seq and the Strapi CMS for local development. Not deployed."
 resource: api/src/AppHost/AppHost.cs
 tags: [container, c4, aspire, local-development]
 status: stable
@@ -21,6 +21,7 @@ dotnet run --project src/AppHost
 | `db` | [PostgreSQL](postgres.md) |
 | `pgweb` | [pgweb](pgweb.md) |
 | `seq` | [Seq](seq.md) |
+| `cms` | [Strapi CMS](../cms/strapi.md) - runs `npm install` then `npm run develop` in `cms/`, so Node.js must be on `PATH`; gets its own `cms` database on `db` |
 | `Web.Api` | [the application](web-api.md) |
 
 ## It is development-time only

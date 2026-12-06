@@ -15,7 +15,8 @@ A **.NET 11 HTTP API** built as a Clean Architecture template: Domain-Driven Des
 mediator, and Vertical Slice organisation, with the structural rules enforced by tests rather than by
 convention.
 
-Today it is **one system with one deployed backend container**; client apps (admin web, customer web,
+Today it is **one system with one deployed backend container** plus an optional
+[Strapi CMS](containers/cms/strapi.md) for customer-facing content; client apps (admin web, customer web,
 customer mobile) are planned under `apps/` and infrastructure-as-code under `infra/` — see [Containers (C4 level 2)](containers/index.md).
 
 As shipped it is a template, not a product: the business capability is yours to add. What exists today is
@@ -30,7 +31,9 @@ the machinery a real system needs on day one, plus three example slices
 | **Administrator / auditor** | Uses the [Admin Web](containers/admin-web/admin-web.md) app (planned); queries the [audit trail](../engineering/patterns/audit-logging.md) through the API |
 | **API client** — any app above, or another service | HTTPS to `/api/v1/...`, JSON in and out, ProblemDetails on failure |
 | **Developer** | Runs the stack locally with [AppHost](containers/api/apphost.md); reads this bundle |
-| **AI agent** | Reads this bundle, writes code, runs the [Constraints](../engineering/constraints.md) |
+| **AI agent** (engineering) | Reads this bundle, writes code, runs the [Constraints](../engineering/constraints.md) |
+| **AI agent** (customer-facing) | Reads published knowledge from `/api/v1/knowledge-articles` - never this bundle ([ADR 0017](../adr/0017-strapi-for-customer-facing-knowledge.md)) |
+| **Content editor** | Writes and publishes customer-facing content in the [Strapi CMS](containers/cms/strapi.md) admin panel |
 
 The last row is not decoration. The knowledge base exists because agents are expected readers, and the
 [structure](../index.md) is shaped for them as much as for people —
@@ -44,6 +47,7 @@ The last row is not decoration. The knowledge base exists because agents are exp
 | [Redis](containers/api/redis.md) | Shared cache tier, distributed locks | No | Falls back to L1 + advisory locks |
 | [Amazon SES](../engineering/technologies/aws-ses.md) | Sending email | No | [`DummyEmailSender`](../../api/src/Infrastructure/Communication/Email/DummyEmailSender.cs) |
 | [Twilio](../engineering/technologies/twilio.md) | Sending SMS | No | [`DummySmsSender`](../../api/src/Infrastructure/Communication/Sms/DummySmsSender.cs) |
+| [Strapi](containers/cms/strapi.md) | Customer-facing content and AI-agent knowledge | No | [`NullContentProvider`](../../api/src/Infrastructure/Cms/NullContentProvider.cs) (no content); AppHost runs Strapi |
 | Identity provider | Authenticating callers (JWT bearer) | Depends on deployment | — |
 | Telemetry backend | Logs, traces, metrics | No | [Seq](containers/api/seq.md) |
 

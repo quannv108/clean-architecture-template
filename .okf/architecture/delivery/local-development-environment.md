@@ -12,6 +12,7 @@ status: stable
 
 * [.NET 11 SDK](../../engineering/technologies/dotnet-11.md) - pinned by `api/global.json`.
 * [Podman](../../engineering/technologies/podman.md) with a running machine (`podman machine list`), or Docker.
+* Node.js 22 or later, for the [Strapi CMS](../containers/cms/strapi.md).
 
 ## Running everything
 
@@ -19,7 +20,8 @@ status: stable
 dotnet run --project api/src/AppHost
 ```
 
-[AppHost](../containers/api/apphost.md) starts PostgreSQL, pgweb, Seq and the API together and injects the connection strings.
+[AppHost](../containers/api/apphost.md) starts PostgreSQL, pgweb, Seq, the Strapi CMS and the API together and injects the connection strings.
+On the first run, open the CMS's "Strapi admin" link in the Aspire dashboard and create the first administrator.
 
 ## Container runtime
 
