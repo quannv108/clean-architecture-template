@@ -9,6 +9,8 @@
         <PackageReference Include="FirebaseAdmin"/>
         <PackageReference Include="Microsoft.Extensions.Configuration"/>
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"/>
+        <!-- Security override of a transitive package, not used directly. Remove once JwtBearer pulls a patched version. -->
+        <PackageReference Include="Microsoft.Bcl.Cryptography"/>
         <!-- Direct refs so EF Core 11.0.0 wins over Npgsql 11.0.0-rc.3's exact [rc.3] pin (else NU1107).
              Remove both when Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0 GA ships. -->
         <PackageReference Include="Microsoft.EntityFrameworkCore"/>

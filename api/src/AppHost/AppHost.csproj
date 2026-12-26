@@ -13,6 +13,8 @@
         <PackageReference Include="Aspire.Hosting.Dotnet"/>
         <PackageReference Include="Aspire.Hosting.PostgreSQL"/>
         <PackageReference Include="Aspire.Hosting.Seq"/>
+        <!-- Security override of a transitive package, not used directly. Remove once Aspire pulls a patched version. -->
+        <PackageReference Include="YamlDotNet"/>
     </ItemGroup>
 
 </Project>
